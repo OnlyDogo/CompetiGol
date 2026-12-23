@@ -1,0 +1,481 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explorar — CompetiGol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="42bf12b09c4ff513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#186A42',
+        'warning': '#B45309',
+        'light-primary': '#132A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A2B',
+        'light-on-primary-container': '#D6FC52',
+        'light-secondary': '#186A42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6FC52',
+        'light-on-secondary-container': '#131F18',
+        'light-tertiary': '#D6FC52',
+        'light-on-tertiary': '#131F18',
+        'light-tertiary-container': '#EDF3E7',
+        'light-on-tertiary-container': '#131F18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9F5',
+        'light-on-background': '#131E18',
+        'light-surface': '#F8F9F5',
+        'light-surface-dim': '#D0DDD3',
+        'light-surface-bright': '#F8F9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EC',
+        'light-surface-container': '#E9EFE2',
+        'light-surface-container-high': '#E1E8D9',
+        'light-surface-container-highest': '#D8E0CE',
+        'light-on-surface': '#131E18',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#556159',
+        'light-outline': '#727973',
+        'light-outline-variant': '#DDE3D6',
+        'light-inverse-surface': '#132A1E',
+        'light-inverse-on-surface': '#F4FFF5',
+        'light-inverse-primary': '#D6FC52',
+        'dark-primary': '#D6FC52',
+        'dark-on-primary': '#131F18',
+        'dark-primary-container': '#1E3A2B',
+        'dark-on-primary-container': '#D6FC52',
+        'dark-secondary': '#89D7A6',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#00522F',
+        'dark-on-secondary-container': '#C1FFD4',
+        'dark-tertiary': '#CCF148',
+        'dark-on-tertiary': '#171E00',
+        'dark-tertiary-container': '#3D4D00',
+        'dark-on-tertiary-container': '#DCFF64',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0B1610',
+        'dark-on-background': '#E7F4EA',
+        'dark-surface': '#0B1610',
+        'dark-surface-dim': '#0B1610',
+        'dark-surface-bright': '#28332C',
+        'dark-surface-container-lowest': '#07100B',
+        'dark-surface-container-low': '#132119',
+        'dark-surface-container': '#18281F',
+        'dark-surface-container-high': '#223329',
+        'dark-surface-container-highest': '#2C3E33',
+        'dark-on-surface': '#E7F4EA',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#344C3E',
+        'dark-inverse-surface': '#E7F4EA',
+        'dark-inverse-on-surface': '#131E18',
+        'dark-inverse-primary': '#132A1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Partidos agendados</span>
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface">Explorar</h1>
+      </div>
+
+      <!-- GPS Activation Button -->
+      <!-- COMPONENT: button-secondary -->
+      <button id="gps-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" aria-pressed="false" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span id="gps-icon" class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">my_location</span>
+        <span id="gps-label" data-design-text-token="label-sm">Activar GPS</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- GPS Status Banner (changes when GPS is enabled) -->
+      <div id="gps-banner" class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <span id="gps-banner-icon" class="material-symbols-outlined text-[20px] text-light-on-surface-variant shrink-0" aria-hidden="true">location_searching</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="gps-banner-title" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Mostrando comuna: Talcahuano</span>
+            <span id="gps-banner-sub" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Activa el GPS para ordenar por distancia exacta</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters: Type (Todos / Falta uno / Buscan rival) + Modality -->
+      <section aria-label="Filtros de partidos" class="flex flex-col gap-gutter-md">
+        <!-- Segmented Type Switch -->
+        <div class="grid grid-cols-3 gap-gutter-xs rounded-full bg-light-surface-container-low p-gutter-xs" role="group" aria-label="Tipo de convocatoria">
+          <button type="button" data-kind="todos" aria-pressed="true" class="kind-tab rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button type="button" data-kind="falta-uno" aria-pressed="false" class="kind-tab rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Falta uno</span>
+          </button>
+          <button type="button" data-kind="busca-rival" aria-pressed="false" class="kind-tab rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Buscan rival</span>
+          </button>
+        </div>
+
+        <!-- Horizontal Modality Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filtrar por tipo de fútbol">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-modality="todos" aria-pressed="true" type="button" class="mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-modality="baby" aria-pressed="false" type="button" class="mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Baby fútbol</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-modality="f7" aria-pressed="false" type="button" class="mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Fútbol 7</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-modality="f11" aria-pressed="false" type="button" class="mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Fútbol 11</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Scheduled Matches Feed -->
+      <section aria-labelledby="results-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="results-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Disponibles hoy y esta semana</h2>
+          <span id="results-count" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">4</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md" id="explore-list">
+
+          <!-- Item 1: Falta uno (Baby fútbol - 9/10 inscritos) -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="falta-uno" data-modality="baby" class="explore-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Hoy 21:00 · 1,1 km</span>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Cancha Estadio CAP</h3>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">9/10 inscritos</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Baby fútbol · Falta 1 jugador</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$3.800</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-secondary flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                Org. Matías R. · 4.9
+              </span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Anotarme</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 2: Equipo buscando rival (Fútbol 7 - Escudo + Acrónimo CAP) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="busca-rival" data-modality="f7" class="explore-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 64 64" class="w-11 h-11 text-light-primary" aria-hidden="true">
+                    <path d="M32 4L10 12v18c0 14.4 9.4 27.6 22 31.6C44.6 57.6 54 44.4 54 30V12L32 4z" fill="currentColor"></path>
+                  </svg>
+                  <span class="absolute font-mono text-mono-sm text-light-on-primary" data-design-text-token="mono-sm">CAP</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Vie 20:30 · 1,4 km</span>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Atlético CAP</h3>
+                </div>
+              </div>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Busca rival</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fútbol 7 · 7/7 listos · Estadio CAP</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$4.500</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Clasificatorio · Liga Oro II</span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Desafiar</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 3: Falta uno (Fútbol 7 - 12/14 inscritos) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="falta-uno" data-modality="f7" class="explore-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Jue 21:00 · 2,4 km</span>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Club Deportivo UDEC</h3>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">12/14 inscritos</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fútbol 7 · Faltan 2 jugadores</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$5.000</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-secondary flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                Org. Camila V. · 4.8
+              </span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Anotarme</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Item 4: Equipo buscando rival (Fútbol 11 - Escudo + Acrónimo BDS) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-kind="busca-rival" data-modality="f11" class="explore-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+                  <svg viewBox="0 0 64 64" class="w-11 h-11 text-light-tertiary" aria-hidden="true">
+                    <path d="M32 4L10 12v18c0 14.4 9.4 27.6 22 31.6C44.6 57.6 54 44.4 54 30V12L32 4z" fill="currentColor"></path>
+                  </svg>
+                  <span class="absolute font-mono text-mono-sm text-light-on-tertiary" data-design-text-token="mono-sm">BDS</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Sáb 10:30 · 3,8 km</span>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Brisa del Sol FC</h3>
+                </div>
+              </div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Busca rival</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fútbol 11 · 11/11 listos · Brisa del Sol</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$6.000</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Amistoso · Liga Plata I</span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Desafiar</span>
+              </button>
+            </footer>
+          </article>
+
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface">
+            <span class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Explorar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trophy</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Torneos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Ranking</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Equipos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const gpsBtn = document.getElementById('gps-btn');
+      const gpsLabel = document.getElementById('gps-label');
+      const gpsIcon = document.getElementById('gps-icon');
+      const gpsBanner = document.getElementById('gps-banner');
+      const gpsBannerIcon = document.getElementById('gps-banner-icon');
+      const gpsBannerTitle = document.getElementById('gps-banner-title');
+      const gpsBannerSub = document.getElementById('gps-banner-sub');
+      let gpsOn = false;
+
+      if (gpsBtn) {
+        gpsBtn.addEventListener('click', () => {
+          gpsOn = !gpsOn;
+          gpsBtn.setAttribute('aria-pressed', gpsOn ? 'true' : 'false');
+          if (gpsOn) {
+            gpsBtn.className = 'inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change';
+            if (gpsIcon) gpsIcon.className = 'material-symbols-outlined text-[18px] text-light-on-secondary-container';
+            if (gpsLabel) gpsLabel.textContent = 'GPS activo';
+            if (gpsBanner) gpsBanner.className = 'rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md';
+            if (gpsBannerIcon) gpsBannerIcon.textContent = 'location_on';
+            if (gpsBannerTitle) gpsBannerTitle.textContent = 'Ubicación GPS activa · Talcahuano';
+            if (gpsBannerSub) gpsBannerSub.textContent = 'Ordenado por canchas dentro de 5 km';
+          } else {
+            gpsBtn.className = 'inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+            if (gpsIcon) gpsIcon.className = 'material-symbols-outlined text-[18px] text-light-primary';
+            if (gpsLabel) gpsLabel.textContent = 'Activar GPS';
+            if (gpsBanner) gpsBanner.className = 'rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex items-center justify-between gap-gutter-md';
+            if (gpsBannerIcon) gpsBannerIcon.textContent = 'location_searching';
+            if (gpsBannerTitle) gpsBannerTitle.textContent = 'Mostrando comuna: Talcahuano';
+            if (gpsBannerSub) gpsBannerSub.textContent = 'Activa el GPS para ordenar por distancia exacta';
+          }
+        });
+      }
+
+      let activeKind = 'todos';
+      let activeMod = 'todos';
+      const kindTabs = document.querySelectorAll('.kind-tab');
+      const modChips = document.querySelectorAll('.mod-chip');
+      const cards = document.querySelectorAll('.explore-card');
+      const countEl = document.getElementById('results-count');
+
+      function applyFilters() {
+        let visible = 0;
+        cards.forEach((card) => {
+          const kindMatch = activeKind === 'todos' || card.getAttribute('data-kind') === activeKind;
+          const modMatch = activeMod === 'todos' || card.getAttribute('data-modality') === activeMod;
+          if (kindMatch && modMatch) {
+            card.removeAttribute('hidden');
+            visible += 1;
+          } else {
+            card.setAttribute('hidden', '');
+          }
+        });
+        if (countEl) countEl.textContent = String(visible);
+      }
+
+      kindTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeKind = tab.getAttribute('data-kind') || 'todos';
+          kindTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+            t.className = active
+              ? 'kind-tab rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change'
+              : 'kind-tab rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface';
+          });
+          applyFilters();
+        });
+      });
+
+      modChips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          activeMod = chip.getAttribute('data-modality') || 'todos';
+          modChips.forEach((c) => {
+            const active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change'
+              : 'mod-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low';
+          });
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

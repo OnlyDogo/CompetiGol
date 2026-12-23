@@ -1,0 +1,338 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --cg-primary: #132A1E;
+  --cg-on-primary: #FFFFFF;
+  --cg-primary-container: #1E3A2B;
+  --cg-on-primary-container: #D6FC52;
+  --cg-secondary: #186A42;
+  --cg-on-secondary: #FFFFFF;
+  --cg-secondary-container: #D6FC52;
+  --cg-on-secondary-container: #131F18;
+  --cg-tertiary: #D6FC52;
+  --cg-on-tertiary: #131F18;
+  --cg-tertiary-container: #EDF3E7;
+  --cg-on-tertiary-container: #131F18;
+  --cg-error: #BA1A1A;
+  --cg-on-error: #FFFFFF;
+  --cg-error-container: #FFDAD5;
+  --cg-on-error-container: #930009;
+  --cg-surface: #F8F9F5;
+  --cg-surface-dim: #D0DDD3;
+  --cg-surface-lowest: #FFFFFF;
+  --cg-surface-low: #F1F5EC;
+  --cg-surface-container: #E9EFE2;
+  --cg-surface-high: #E1E8D9;
+  --cg-on-surface: #131E18;
+  --cg-on-surface-variant: #556159;
+  --cg-outline: #727973;
+  --cg-outline-variant: #DDE3D6;
+  --cg-inverse-surface: #132A1E;
+  --cg-inverse-on-surface: #F4FFF5;
+  --cg-hero-bg: #132A1E;
+  --cg-hero-fg: #FFFFFF;
+  --cg-hero-track: #1E3A2B;
+  --cg-hero-accent: #D6FC52;
+}
+
+.dark {
+  color-scheme: dark;
+  --cg-primary: #D6FC52;
+  --cg-on-primary: #101B14;
+  --cg-primary-container: #1E3A2B;
+  --cg-on-primary-container: #D6FC52;
+  --cg-secondary: #89D7A6;
+  --cg-on-secondary: #00391F;
+  --cg-secondary-container: #16442D;
+  --cg-on-secondary-container: #C9FFD9;
+  --cg-tertiary: #CCF148;
+  --cg-on-tertiary: #171E00;
+  --cg-tertiary-container: #354700;
+  --cg-on-tertiary-container: #DCFF64;
+  --cg-error: #FFB4AB;
+  --cg-on-error: #690004;
+  --cg-error-container: #7A1419;
+  --cg-on-error-container: #FFDAD5;
+  --cg-surface: #09130E;
+  --cg-surface-dim: #060D09;
+  --cg-surface-lowest: #101D16;
+  --cg-surface-low: #15251C;
+  --cg-surface-container: #1B2F24;
+  --cg-surface-high: #233B2E;
+  --cg-on-surface: #E9F5EC;
+  --cg-on-surface-variant: #B3C2B8;
+  --cg-outline: #7E9185;
+  --cg-outline-variant: #2A4335;
+  --cg-inverse-surface: #E7F4EA;
+  --cg-inverse-on-surface: #131E18;
+  --cg-hero-bg: #153123;
+  --cg-hero-fg: #F4FFF7;
+  --cg-hero-track: #244735;
+  --cg-hero-accent: #D6FC52;
+}
+
+@theme inline {
+  --color-cg-primary: var(--cg-primary);
+  --color-cg-on-primary: var(--cg-on-primary);
+  --color-cg-primary-container: var(--cg-primary-container);
+  --color-cg-on-primary-container: var(--cg-on-primary-container);
+  --color-cg-secondary: var(--cg-secondary);
+  --color-cg-on-secondary: var(--cg-on-secondary);
+  --color-cg-secondary-container: var(--cg-secondary-container);
+  --color-cg-on-secondary-container: var(--cg-on-secondary-container);
+  --color-cg-tertiary: var(--cg-tertiary);
+  --color-cg-on-tertiary: var(--cg-on-tertiary);
+  --color-cg-tertiary-container: var(--cg-tertiary-container);
+  --color-cg-on-tertiary-container: var(--cg-on-tertiary-container);
+  --color-cg-error: var(--cg-error);
+  --color-cg-on-error: var(--cg-on-error);
+  --color-cg-error-container: var(--cg-error-container);
+  --color-cg-on-error-container: var(--cg-on-error-container);
+  --color-cg-surface: var(--cg-surface);
+  --color-cg-surface-dim: var(--cg-surface-dim);
+  --color-cg-surface-lowest: var(--cg-surface-lowest);
+  --color-cg-surface-low: var(--cg-surface-low);
+  --color-cg-surface-container: var(--cg-surface-container);
+  --color-cg-surface-high: var(--cg-surface-high);
+  --color-cg-on-surface: var(--cg-on-surface);
+  --color-cg-on-surface-variant: var(--cg-on-surface-variant);
+  --color-cg-outline: var(--cg-outline);
+  --color-cg-outline-variant: var(--cg-outline-variant);
+  --color-cg-inverse-surface: var(--cg-inverse-surface);
+  --color-cg-inverse-on-surface: var(--cg-inverse-on-surface);
+  --color-cg-hero-bg: var(--cg-hero-bg);
+  --color-cg-hero-fg: var(--cg-hero-fg);
+  --color-cg-hero-track: var(--cg-hero-track);
+  --color-cg-hero-accent: var(--cg-hero-accent);
+
+  --font-display: "Instrument Sans", sans-serif;
+  --font-headline: "Instrument Sans", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-mono: "Spline Sans Mono", monospace;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--cg-surface);
+    color: var(--cg-on-surface);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: "Instrument Sans", sans-serif;
+    text-wrap: balance;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+}
+
+.ms-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Hide scrollbars cleanly for horizontal filter chips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* --- Tactile Button & Interactive Press Feedback --- */
+button,
+[role="button"],
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    opacity 180ms ease,
+    box-shadow 200ms ease;
+}
+
+button:not(:disabled):active,
+[role="button"]:not([aria-disabled="true"]):active,
+a:active {
+  transform: scale(0.93);
+  transition-duration: 70ms;
+}
+
+button:not(:disabled).cg-press-pulse {
+  animation: cgButtonRelease 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cgButtonRelease {
+  0% {
+    transform: scale(0.92);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- Smooth Screen Transitions (no lingering stacking context after finish) --- */
+.cg-screen-enter {
+  animation: cgScreenTab 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cg-screen-enter-forward {
+  animation: cgScreenForward 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.cg-screen-enter-back {
+  animation: cgScreenBack 360ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes cgScreenTab {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cgScreenForward {
+  0% {
+    opacity: 0;
+    transform: translateX(52px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes cgScreenBack {
+  0% {
+    opacity: 0;
+    transform: translateX(-52px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Staggered card rise (explicitly skip <header> and clear transform on completion!) */
+.cg-screen-enter > div > *:not(header),
+.cg-screen-enter-forward > div > *:not(header),
+.cg-screen-enter-back > div > *:not(header) {
+  animation: cgCardRise 380ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.cg-screen-enter > div > *:not(header):nth-child(2) {
+  animation-delay: 40ms;
+}
+.cg-screen-enter > div > *:not(header):nth-child(3) {
+  animation-delay: 80ms;
+}
+.cg-screen-enter > div > *:not(header):nth-child(4) {
+  animation-delay: 120ms;
+}
+
+@keyframes cgCardRise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Bottom Navigation Active Pill & Icon Pop --- */
+.cg-nav-pill-active {
+  animation: cgNavPillPop 380ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+
+@keyframes cgNavPillPop {
+  0% {
+    transform: scale(0.68);
+    opacity: 0.65;
+  }
+  60% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Toast / Dialog Spring Entrance --- */
+.cg-toast-enter {
+  animation: cgToastEnter 320ms cubic-bezier(0.34, 1.45, 0.64, 1) backwards;
+}
+
+@keyframes cgToastEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* --- Respect Reduced Motion with gentle fade instead of hard cut --- */
+@media (prefers-reduced-motion: reduce) {
+  .cg-screen-enter,
+  .cg-screen-enter-forward,
+  .cg-screen-enter-back {
+    animation: cgGentleFade 220ms ease backwards;
+  }
+  .cg-screen-enter > div > *:not(header),
+  .cg-screen-enter-forward > div > *:not(header),
+  .cg-screen-enter-back > div > *:not(header),
+  .cg-nav-pill-active,
+  .cg-toast-enter {
+    animation: none;
+  }
+}
+
+@keyframes cgGentleFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

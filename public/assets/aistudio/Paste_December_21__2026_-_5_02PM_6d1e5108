@@ -1,0 +1,745 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clasificaciones — CompetiGol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#186A42',
+        'warning': '#B45309',
+        'light-primary': '#132A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A2B',
+        'light-on-primary-container': '#D6FC52',
+        'light-secondary': '#186A42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6FC52',
+        'light-on-secondary-container': '#131F18',
+        'light-tertiary': '#D6FC52',
+        'light-on-tertiary': '#131F18',
+        'light-tertiary-container': '#EDF3E7',
+        'light-on-tertiary-container': '#131F18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9F5',
+        'light-on-background': '#131E18',
+        'light-surface': '#F8F9F5',
+        'light-surface-dim': '#D0DDD3',
+        'light-surface-bright': '#F8F9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EC',
+        'light-surface-container': '#E9EFE2',
+        'light-surface-container-high': '#E1E8D9',
+        'light-surface-container-highest': '#D8E0CE',
+        'light-on-surface': '#131E18',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#556159',
+        'light-outline': '#727973',
+        'light-outline-variant': '#DDE3D6',
+        'light-inverse-surface': '#132A1E',
+        'light-inverse-on-surface': '#F4FFF5',
+        'light-inverse-primary': '#D6FC52',
+        'dark-primary': '#D6FC52',
+        'dark-on-primary': '#131F18',
+        'dark-primary-container': '#1E3A2B',
+        'dark-on-primary-container': '#D6FC52',
+        'dark-secondary': '#89D7A6',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#00522F',
+        'dark-on-secondary-container': '#C1FFD4',
+        'dark-tertiary': '#CCF148',
+        'dark-on-tertiary': '#171E00',
+        'dark-tertiary-container': '#3D4D00',
+        'dark-on-tertiary-container': '#DCFF64',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0B1610',
+        'dark-on-background': '#E7F4EA',
+        'dark-surface': '#0B1610',
+        'dark-surface-dim': '#0B1610',
+        'dark-surface-bright': '#28332C',
+        'dark-surface-container-lowest': '#07100B',
+        'dark-surface-container-low': '#132119',
+        'dark-surface-container': '#18281F',
+        'dark-surface-container-high': '#223329',
+        'dark-surface-container-highest': '#2C3E33',
+        'dark-on-surface': '#E7F4EA',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#344C3E',
+        'dark-inverse-surface': '#E7F4EA',
+        'dark-inverse-on-surface': '#131E18',
+        'dark-inverse-primary': '#132A1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-start justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface">Ranking Competitivo</h1>
+        <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tabla oficial y progreso de divisiones · Temporada 2026</p>
+      </div>
+
+      <button id="toggle-torneos-btn" type="button" aria-pressed="false" class="shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low">
+        <span class="material-symbols-outlined text-[16px] text-light-secondary" aria-hidden="true">trophy</span>
+        <span data-design-text-token="label-sm">Torneos</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Current Rank Summary Hero -->
+      <section aria-label="Tu liga actual">
+        <!-- COMPONENT: card-hero -->
+        <article data-component-id="card-hero" data-component-type="card" data-component-variant="hero" class="rounded-lg bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary-container" data-design-text-token="label-sm">Tu liga actual</span>
+              <h2 class="font-headline text-display-lg-mobile text-light-on-primary" data-design-text-token="display-lg-mobile">Liga Oro II</h2>
+              <span class="font-body text-label-sm text-light-on-primary/80" data-design-text-token="label-sm">Te faltan 80 pts para Oro I</span>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-display-lg-mobile tabular-nums text-light-on-primary-container" data-design-text-token="display-lg-mobile">1.420</span>
+              <span class="font-body text-label-sm uppercase tracking-wider text-light-on-primary/80" data-design-text-token="label-sm">Puntos</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-full h-2 rounded-full bg-light-primary-container overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-light-secondary-container"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-label-sm text-light-on-primary/80" data-design-text-token="label-sm">Liga Oro II</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-primary/90" data-design-text-token="mono-sm">Meta: 1.500 pts</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Ranking Mode Switch (Jugadores vs Equipos) -->
+      <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container-low p-gutter-xs" role="tablist" aria-label="Tipo de clasificación">
+        <button type="button" data-rank-scope="jugadores" role="tab" aria-selected="true" class="rank-scope-btn rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change">
+          <span data-design-text-token="label-sm">Jugadores</span>
+        </button>
+        <button type="button" data-rank-scope="equipos" role="tab" aria-selected="false" class="rank-scope-btn rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+          <span data-design-text-token="label-sm">Equipos</span>
+        </button>
+      </div>
+
+      <!-- Ranking & Divisions Panel (shown for Jugadores & Equipos) -->
+      <div id="leagues-panel" class="flex flex-col gap-section">
+
+        <!-- Leaderboard Card: Jugadores -->
+        <section id="leaderboard-jugadores" aria-label="Tabla de jugadores" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden divide-y divide-light-outline-variant">
+          <!-- Rank 1 -->
+          <a href="../perfil-publico/PerfilPublico.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-secondary shrink-0" data-design-text-token="mono-md">1</span>
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">DN</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">@DiegoN</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verificado">verified</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Platino · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.840</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </a>
+
+          <!-- Rank 2 (Current User Highlighted) -->
+          <a href="../perfil/Perfil.html" class="bg-light-secondary-container/70 p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-primary shrink-0" data-design-text-token="mono-md">2</span>
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">MR</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">@MateoRojas</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verificado">verified</span>
+                  <span class="rounded-full bg-light-primary/15 text-light-primary px-gutter-sm py-0.5 font-body text-label-sm shrink-0" data-design-text-token="label-sm">Tú</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Oro II · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.420</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </a>
+
+          <!-- Rank 3 -->
+          <a href="../perfil-publico/PerfilPublico.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-md">3</span>
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">LG</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">@LuchoG</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Verificado">verified</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Oro III · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.350</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </a>
+
+          <!-- Rank 4 -->
+          <a href="../perfil-publico/PerfilPublico.html" class="p-gutter-lg flex items-center justify-between gap-gutter-md hover:bg-light-surface-container-low transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-md">4</span>
+              <div class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">OB</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">@Olivia</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Plata I · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.180</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Leaderboard Card: Equipos -->
+        <section id="leaderboard-equipos" hidden aria-label="Tabla de equipos" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden divide-y divide-light-outline-variant">
+          <!-- Team 1 (User's Club Highlighted) -->
+          <a href="../equipos/Equipos.html" class="bg-light-secondary-container/70 p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-primary shrink-0" data-design-text-token="mono-md">1</span>
+              <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">CAP</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Atlético CAP</span>
+                  <span class="rounded-full bg-light-primary/15 text-light-primary px-gutter-sm py-0.5 font-body text-label-sm shrink-0" data-design-text-token="label-sm">Tu club</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Baby Fútbol · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.650</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </a>
+
+          <!-- Team 2 -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-md">2</span>
+              <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">SVF</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">San Vicente FC</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fútbol 7 · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.520</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </div>
+
+          <!-- Team 3 -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-5 text-center font-mono text-mono-md tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-md">3</span>
+              <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="font-mono text-mono-sm" data-design-text-token="mono-sm">TUM</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <span class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Tumbes United</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Baby Fútbol · Talcahuano</span>
+              </div>
+            </div>
+            <div class="flex flex-col items-end gap-gutter-xs shrink-0">
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">1.290</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">PTS</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Divisiones oficiales (Unified Grouped Card) -->
+        <section aria-labelledby="leagues-heading" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+          <div class="p-gutter-lg border-b border-light-outline-variant flex flex-col gap-gutter-xs">
+            <h2 id="leagues-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Divisiones oficiales</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">7 ligas desde Novato hasta Champion</p>
+          </div>
+
+          <div class="divide-y divide-light-outline-variant">
+
+            <!-- Champion -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">crown</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Champion</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">2.500+ pts</span>
+                </div>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant shrink-0" data-design-text-token="label-sm">Máximo rango</span>
+            </div>
+
+            <!-- Diamante -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diamond</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Diamante</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">2.100 – 2.499 pts</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">Asciende: 2.500</span>
+            </div>
+
+            <!-- Platino -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Platino</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">1.700 – 2.099 pts</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant shrink-0" data-design-text-token="mono-sm">Asciende: 2.100</span>
+            </div>
+
+            <!-- Oro (Current League Highlighted) -->
+            <div class="bg-light-secondary-container/70 p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Oro</h3>
+                    <span class="rounded-full bg-light-primary/15 text-light-primary px-gutter-sm py-0.5 font-body text-label-sm" data-design-text-token="label-sm">Actual</span>
+                  </div>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">1.300 – 1.699 pts</span>
+                </div>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-light-primary shrink-0" data-design-text-token="mono-sm">Asciende: 1.700</span>
+            </div>
+
+            <!-- Plata -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">military_tech</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Plata</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">900 – 1.299 pts</span>
+                </div>
+              </div>
+              <span class="font-body text-label-sm text-light-secondary shrink-0" data-design-text-token="label-sm">Superado</span>
+            </div>
+
+            <!-- Bronce -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Bronce</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">500 – 899 pts</span>
+                </div>
+              </div>
+              <span class="font-body text-label-sm text-light-secondary shrink-0" data-design-text-token="label-sm">Superado</span>
+            </div>
+
+            <!-- Novato -->
+            <div class="p-gutter-lg flex items-center justify-between gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-md bg-light-surface-container-low text-light-on-surface-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_soccer</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Novato</h3>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">0 – 499 pts</span>
+                </div>
+              </div>
+              <span class="font-body text-label-sm text-light-secondary shrink-0" data-design-text-token="label-sm">Superado</span>
+            </div>
+
+          </div>
+        </section>
+      </div>
+
+      <!-- Torneos Panel (Integrated from Torneos.html) -->
+      <div id="tournaments-panel" hidden class="flex flex-col gap-section">
+        <!-- Official Governance Notice (Collapsible) -->
+        <section aria-label="Reglas de convocatoria" class="flex flex-col gap-gutter-sm">
+          <button id="toggle-rules-btn" type="button" aria-expanded="false" aria-controls="official-rules-panel" class="w-full rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-lg py-gutter-sm flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+              <span class="font-body text-label-sm text-light-on-surface" data-design-text-token="label-sm">¿Cómo se abren los torneos?</span>
+            </span>
+            <span id="rules-chevron" class="material-symbols-outlined text-[18px] text-light-on-surface-variant transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="official-rules-panel" hidden class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <h2 class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Convocatoria exclusiva oficial</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Solo la administración y moderadores abren torneos. El campeón obtiene una copa temática y el doble de puntos de clasificación por cada victoria.
+            </p>
+          </div>
+        </section>
+
+        <!-- Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filtrar torneos por estado">
+          <button type="button" data-filter="todos" aria-pressed="true" class="tourney-filter-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+          <button type="button" data-filter="abierto" aria-pressed="false" class="tourney-filter-btn rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Abiertos</span>
+          </button>
+          <button type="button" data-filter="en-curso" aria-pressed="false" class="tourney-filter-btn rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">En curso</span>
+          </button>
+          <button type="button" data-filter="finalizado" aria-pressed="false" class="tourney-filter-btn rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change hover:text-light-on-surface">
+            <span data-design-text-token="label-sm">Finalizados</span>
+          </button>
+        </div>
+
+        <!-- Featured Open Tournament -->
+        <section aria-labelledby="featured-heading" class="flex flex-col gap-gutter-md tourney-card" data-status="abierto">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h2 id="featured-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Torneo destacado</h2>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">x2 pts Ranking</span>
+          </div>
+
+          <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <div class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="self-start rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-sm py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">Cupos abiertos</span>
+                <h3 class="font-headline text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">Copa Puerto Talcahuano</h3>
+              </div>
+              <a href="../detalle-torneo/DetalleTorneo.html" aria-label="Ver detalle del torneo" class="w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary flex items-center justify-center shrink-0 hover:bg-light-surface-container transition-colors">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-md rounded-sm bg-light-surface-container-low p-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Modalidad</span>
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Fútbol 7</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fecha</span>
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface" data-design-text-token="mono-sm">Sáb 28 Dic · 18:00</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sede</span>
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Estadio CAP</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Equipos</span>
+                <span id="cup-slots-text" class="font-mono text-mono-sm tabular-nums text-light-secondary" data-design-text-token="mono-sm">12 / 16 inscritos</span>
+              </div>
+            </div>
+
+            <button id="enroll-btn" type="button" class="w-full rounded-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-light-primary-container">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+              <span id="enroll-btn-label" data-design-text-token="label-lg">Inscribir a Atlético CAP</span>
+            </button>
+          </article>
+        </section>
+
+        <!-- Active & Past Tournaments -->
+        <section aria-labelledby="all-tourneys-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-baseline justify-between gap-gutter-md">
+            <h2 id="all-tourneys-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Calendario oficial</h2>
+            <span id="tourney-count" class="font-body text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">3 torneos</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <article class="tourney-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-status="en-curso">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-sm py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">En curso</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-primary" data-design-text-token="mono-sm">x2 pts</span>
+                  </div>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Copa Biobío Nocturna</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Fútbol 7 · 8 equipos · Brisa del Sol</span>
+                </div>
+                <a href="../detalle-torneo/DetalleTorneo.html" class="rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change hover:bg-light-surface-container">
+                  <span data-design-text-token="label-sm">Ver llaves</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="tourney-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md" data-status="finalizado">
+              <div class="flex items-start justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-sm py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">Finalizado</span>
+                    <span class="font-mono text-mono-sm tabular-nums text-light-secondary" data-design-text-token="mono-sm">+240 pts (x2)</span>
+                  </div>
+                  <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Copa Relámpago Primavera</h3>
+                  <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Baby Fútbol · Campeón: Atlético CAP</span>
+                </div>
+                <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">military_tech</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (5 tabs) -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-5 items-center">
+        <li>
+          <a href="../inicio/Inicio.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="../explorar/Explorar.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Explorar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface">
+            <span class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Ranking</span>
+          </a>
+        </li>
+        <li>
+          <a href="../equipos/Equipos.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Equipos</span>
+          </a>
+        </li>
+        <li>
+          <a href="../perfil/Perfil.html" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const scopeBtns = document.querySelectorAll('.rank-scope-btn');
+      const leaguesPanel = document.getElementById('leagues-panel');
+      const tournamentsPanel = document.getElementById('tournaments-panel');
+      const leaderboardJugadores = document.getElementById('leaderboard-jugadores');
+      const leaderboardEquipos = document.getElementById('leaderboard-equipos');
+      const toggleTorneosBtn = document.getElementById('toggle-torneos-btn');
+      let torneosOpen = false;
+
+      function setTorneosView(open) {
+        torneosOpen = open;
+        if (leaguesPanel && tournamentsPanel) {
+          leaguesPanel.hidden = open;
+          tournamentsPanel.hidden = !open;
+        }
+        if (toggleTorneosBtn) {
+          toggleTorneosBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+          toggleTorneosBtn.className = open
+            ? 'shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container border border-light-secondary-container px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-secondary-container transition-colors duration-state-change'
+            : 'shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-gutter-sm font-body text-label-sm text-light-on-surface transition-colors duration-state-change hover:bg-light-surface-container-low';
+        }
+      }
+
+      function activateScope(scope) {
+        setTorneosView(false);
+        scopeBtns.forEach((b) => {
+          const active = b.dataset.rankScope === scope;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.className = active
+            ? 'rank-scope-btn rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change'
+            : 'rank-scope-btn rounded-full text-light-on-surface-variant py-gutter-sm px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface';
+        });
+        if (leaderboardJugadores && leaderboardEquipos) {
+          leaderboardJugadores.hidden = scope !== 'jugadores';
+          leaderboardEquipos.hidden = scope !== 'equipos';
+        }
+      }
+
+      scopeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => activateScope(btn.dataset.rankScope));
+      });
+
+      if (toggleTorneosBtn) {
+        toggleTorneosBtn.addEventListener('click', () => setTorneosView(!torneosOpen));
+      }
+
+      const filterBtns = document.querySelectorAll('.tourney-filter-btn');
+      const cards = document.querySelectorAll('.tourney-card');
+      const countEl = document.getElementById('tourney-count');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'tourney-filter-btn rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change'
+              : 'tourney-filter-btn rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm shrink-0 transition-colors duration-state-change hover:text-light-on-surface';
+          });
+
+          let visible = 0;
+          cards.forEach((card) => {
+            const match = filter === 'todos' || card.dataset.status === filter;
+            card.hidden = !match;
+            if (match) visible += 1;
+          });
+          if (countEl) {
+            countEl.textContent = visible === 1 ? '1 torneo' : visible + ' torneos';
+          }
+        });
+      });
+
+      const enrollBtn = document.getElementById('enroll-btn');
+      const enrollLabel = document.getElementById('enroll-btn-label');
+      const slotsText = document.getElementById('cup-slots-text');
+      let enrolled = false;
+
+      if (enrollBtn && enrollLabel && slotsText) {
+        enrollBtn.addEventListener('click', () => {
+          enrolled = !enrolled;
+          if (enrolled) {
+            enrollLabel.textContent = 'Atlético CAP inscrito';
+            slotsText.textContent = '13 / 16 inscritos';
+            enrollBtn.className = 'w-full rounded-full bg-light-secondary-container text-light-on-secondary-container py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change';
+          } else {
+            enrollLabel.textContent = 'Inscribir a Atlético CAP';
+            slotsText.textContent = '12 / 16 inscritos';
+            enrollBtn.className = 'w-full rounded-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-light-primary-container';
+          }
+        });
+      }
+
+      const rulesBtn = document.getElementById('toggle-rules-btn');
+      const rulesPanel = document.getElementById('official-rules-panel');
+      const rulesChevron = document.getElementById('rules-chevron');
+      if (rulesBtn && rulesPanel) {
+        rulesBtn.addEventListener('click', () => {
+          const isOpen = !rulesPanel.hidden;
+          rulesPanel.hidden = isOpen;
+          rulesBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+          if (rulesChevron) {
+            rulesChevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

@@ -1,0 +1,6 @@
+{
+  "name": "CompetiGol",
+  "description": "Plataforma de fútbol amateur competitivo: arma tu equipo, organiza partidos, inscríbete en torneos y escala de liga.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

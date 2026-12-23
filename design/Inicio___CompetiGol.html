@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio — CompetiGol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="42bf12b09c4ff513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#186A42',
+        'warning': '#B45309',
+        'light-primary': '#132A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A2B',
+        'light-on-primary-container': '#D6FC52',
+        'light-secondary': '#186A42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6FC52',
+        'light-on-secondary-container': '#131F18',
+        'light-tertiary': '#D6FC52',
+        'light-on-tertiary': '#131F18',
+        'light-tertiary-container': '#EDF3E7',
+        'light-on-tertiary-container': '#131F18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9F5',
+        'light-on-background': '#131E18',
+        'light-surface': '#F8F9F5',
+        'light-surface-dim': '#D0DDD3',
+        'light-surface-bright': '#F8F9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EC',
+        'light-surface-container': '#E9EFE2',
+        'light-surface-container-high': '#E1E8D9',
+        'light-surface-container-highest': '#D8E0CE',
+        'light-on-surface': '#131E18',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#556159',
+        'light-outline': '#727973',
+        'light-outline-variant': '#DDE3D6',
+        'light-inverse-surface': '#132A1E',
+        'light-inverse-on-surface': '#F4FFF5',
+        'light-inverse-primary': '#D6FC52',
+        'dark-primary': '#D6FC52',
+        'dark-on-primary': '#131F18',
+        'dark-primary-container': '#1E3A2B',
+        'dark-on-primary-container': '#D6FC52',
+        'dark-secondary': '#89D7A6',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#00522F',
+        'dark-on-secondary-container': '#C1FFD4',
+        'dark-tertiary': '#CCF148',
+        'dark-on-tertiary': '#171E00',
+        'dark-tertiary-container': '#3D4D00',
+        'dark-on-tertiary-container': '#DCFF64',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0B1610',
+        'dark-on-background': '#E7F4EA',
+        'dark-surface': '#0B1610',
+        'dark-surface-dim': '#0B1610',
+        'dark-surface-bright': '#28332C',
+        'dark-surface-container-lowest': '#07100B',
+        'dark-surface-container-low': '#132119',
+        'dark-surface-container': '#18281F',
+        'dark-surface-container-high': '#223329',
+        'dark-surface-container-highest': '#2C3E33',
+        'dark-on-surface': '#E7F4EA',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#344C3E',
+        'dark-inverse-surface': '#E7F4EA',
+        'dark-inverse-on-surface': '#131E18',
+        'dark-inverse-primary': '#132A1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Brand Bar -->
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-sm bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">sports_soccer</span>
+          </div>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">CompetiGol.</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant px-gutter-md py-gutter-xs font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">location_on</span>
+            Talcahuano, VIII
+          </span>
+          <div class="relative inline-flex">
+            <!-- COMPONENT: button-icon -->
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">notifications</span>
+            </button>
+            <!-- COMPONENT: badge-numeric -->
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">
+              <span data-design-text-token="mono-sm">2</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Greeting + Verified Chip -->
+      <div class="flex items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant uppercase tracking-wider" data-design-text-token="mono-sm">01 / Jornada</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-light-on-surface text-balance">Hola, Diego.</h1>
+        </div>
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-[15px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+          <span data-design-text-token="label-sm">Oro II · Verificado</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Quick Action Bar + Next Match Hero -->
+      <section aria-labelledby="next-match-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <h2 id="next-match-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Tu próximo partido</h2>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-sm">Crear partido</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: card-hero (Dark Forest Hero) -->
+        <article data-component-id="card-hero" data-component-type="card" data-component-variant="hero" class="rounded-lg bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-lg relative overflow-hidden">
+          <div class="flex items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Confirmado</span>
+              </span>
+              <h3 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Complejo Los Leones</h3>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-primary/80" data-design-text-token="mono-sm">Hoy · 20:30 hrs · Fútbol 7</span>
+            </div>
+            <svg viewBox="0 0 64 80" class="w-14 h-16 shrink-0 text-light-on-primary/20" aria-hidden="true">
+              <rect x="4" y="4" width="56" height="72" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+              <line x1="4" y1="40" x2="60" y2="40" stroke="currentColor" stroke-width="1.5"></line>
+              <circle cx="32" cy="40" r="10" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+              <circle cx="32" cy="40" r="3" fill="#D6FC52"></circle>
+            </svg>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-on-primary/15">
+            <span class="font-body text-body-md text-light-on-primary/85" data-design-text-token="body-md">13/14 cupos · <span class="font-mono text-mono-md tabular-nums text-light-on-primary-container">$4.500</span></span>
+            <a href="../detalle-partido/DetallePartido.html" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Gestionar</span>
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </article>
+      </section>
+
+      <!-- Open Matches ("Falta uno") Section -->
+      <section aria-labelledby="open-matches-heading" class="flex flex-col gap-gutter-lg">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="open-matches-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Falta uno cerca de ti</h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Talcahuano</span>
+        </div>
+
+        <!-- Horizontal Modality Filter Chips -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="group" aria-label="Filtrar por modalidad">
+          <!-- COMPONENT: chip-filter-active -->
+          <button data-component-id="chip-filter-active" data-component-type="chip" data-component-variant="filter" data-filter="todos" aria-pressed="true" type="button" class="filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-sm">Todos</span>
+          </button>
+
+          <!-- COMPONENT: chip-action -->
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="baby" aria-pressed="false" type="button" class="filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Baby fútbol</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="f7" aria-pressed="false" type="button" class="filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Fútbol 7</span>
+          </button>
+
+          <button data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" data-filter="f11" aria-pressed="false" type="button" class="filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Fútbol 11</span>
+          </button>
+        </div>
+
+        <!-- Match Cards List -->
+        <div class="flex flex-col gap-gutter-md" id="matches-list">
+          <!-- Card 1 -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-modality="baby" class="match-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Mañana 19:00 · 1,2 km</span>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Cancha Estadio CAP</h3>
+              </div>
+              <!-- COMPONENT: badge-warning -->
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Falta 1</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Baby fútbol · Nivel Plata+</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$3.800</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-secondary flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                Org. Matías R. · 4.9
+              </span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Anotarme</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-modality="f7" class="match-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Jueves 21:00 · 2,4 km</span>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Club Deportivo UDEC</h3>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Faltan 2</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fútbol 7 · Amistoso</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$5.000</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-secondary flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                Org. Camila V. · 4.8
+              </span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Anotarme</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-modality="f11" class="match-card rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant" data-design-text-token="mono-sm">Sábado 10:30 · 3,8 km</span>
+                <h3 class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Cancha Brisa del Sol</h3>
+              </div>
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm shrink-0">
+                <span data-design-text-token="label-sm">Faltan 3</span>
+              </span>
+            </header>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Fútbol 11 · Nivel Oro+</span>
+              <span class="font-mono text-mono-md tabular-nums text-light-on-surface" data-design-text-token="mono-md">$6.000</span>
+            </div>
+            <footer class="flex items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+              <span class="font-body text-label-sm text-light-secondary flex items-center gap-gutter-xs" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                Org. Felipe T. · 5.0
+              </span>
+              <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-primary-container">
+                <span data-design-text-token="label-sm">Anotarme</span>
+              </button>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="#" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface">
+            <span class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Explorar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trophy</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Torneos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Ranking</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Equipos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cards = document.querySelectorAll('.match-card');
+
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const filter = chip.getAttribute('data-filter');
+
+          chips.forEach((c) => {
+            const isSelected = c === chip;
+            c.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+            if (isSelected) {
+              c.className = 'filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-inverse-surface text-light-inverse-on-surface px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change';
+            } else {
+              c.className = 'filter-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-lg py-gutter-sm font-body text-label-sm transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+            }
+          });
+
+          cards.forEach((card) => {
+            const modality = card.getAttribute('data-modality');
+            if (filter === 'todos' || modality === filter) {
+              card.removeAttribute('hidden');
+            } else {
+              card.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

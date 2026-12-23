@@ -1,0 +1,346 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public sports profile visible to authenticated players (strictly excludes PII such as email, phone, fullName, or RUT).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "position": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "league": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "points": { "type": "number" },
+        "reputation": { "type": "number" },
+        "attendanceRate": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "cupsWon": { "type": "number" },
+        "starsWon": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "teamId": { "type": "string", "maxLength": 128 },
+        "teamName": { "type": "string", "maxLength": 60 },
+        "tags": { "type": "array" },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["uid", "username", "initials", "position", "city", "league", "points", "reputation", "attendanceRate", "matchesPlayed", "cupsWon", "starsWon", "verified", "createdAt", "updatedAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private PII and user settings isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "rut": { "type": "string", "maxLength": 20 },
+        "comuna": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "role": { "type": "string", "enum": ["user"] },
+        "theme": { "type": "string", "enum": ["light", "dark"] },
+        "preferredModality": { "type": "string", "enum": ["baby", "f7", "f11"] },
+        "searchRadiusKm": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "theme", "preferredModality", "searchRadiusKm", "notificationsEnabled", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Amateur football club with crest acronym, modality, league points, and trophies.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "acronym": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "modality": { "type": "string", "enum": ["baby", "f7", "f11"] },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "league": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "points": { "type": "number" },
+        "color": { "type": "string", "maxLength": 20 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "captainUsername": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "memberCount": { "type": "number" },
+        "trophies": { "type": "array" },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "name", "acronym", "modality", "city", "league", "points", "ownerId", "captainUsername", "memberCount", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Player membership document inside a team subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "position": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "role": { "type": "string", "enum": ["captain", "member"] },
+        "verified": { "type": "boolean" },
+        "joinedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["uid", "username", "initials", "position", "role", "verified", "joinedAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Scheduled match open for single players ('falta-uno') or rival teams ('busca-rival').",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "distanceKm": { "type": "number" },
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "timeLabel": { "type": "string", "minLength": 2, "maxLength": 20 },
+        "modality": { "type": "string", "enum": ["baby", "f7", "f11"] },
+        "kind": { "type": "string", "enum": ["falta-uno", "busca-rival"] },
+        "matchType": { "type": "string", "enum": ["ranked", "casual"] },
+        "feeClp": { "type": "number" },
+        "totalSpots": { "type": "number" },
+        "filledSpots": { "type": "number" },
+        "openSpots": { "type": "number" },
+        "openToNearby": { "type": "boolean" },
+        "homeTeamName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "homeTeamAcronym": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "homeTeamLeague": { "type": "string", "maxLength": 40 },
+        "awayTeamName": { "type": "string", "maxLength": 60 },
+        "awayTeamAcronym": { "type": "string", "maxLength": 4 },
+        "awayTeamLeague": { "type": "string", "maxLength": 40 },
+        "organizerUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "organizerName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "organizerRating": { "type": "number" },
+        "status": { "type": "string", "enum": ["open", "confirmed", "completed"] },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "title", "location", "city", "dateLabel", "timeLabel", "modality", "kind", "matchType", "feeClp", "totalSpots", "filledSpots", "openSpots", "openToNearby", "homeTeamName", "homeTeamAcronym", "organizerUid", "organizerName", "organizerRating", "status", "createdAt", "updatedAt"]
+    },
+    "MatchParticipant": {
+      "title": "MatchParticipant",
+      "description": "Player confirmation record inside a match subcollection.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "initials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "teamSide": { "type": "string", "enum": ["home", "away"] },
+        "position": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "status": { "type": "string", "enum": ["confirmed", "pending"] },
+        "verified": { "type": "boolean" },
+        "joinedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["uid", "username", "initials", "teamSide", "position", "status", "verified", "joinedAt"]
+    },
+    "MatchMessage": {
+      "title": "MatchMessage",
+      "description": "Chat message inside a match subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "matchId", "authorUid", "authorName", "authorInitials", "text", "createdAt"]
+    },
+    "MatchRating": {
+      "title": "MatchRating",
+      "description": "Post-match honor, tags, rival MVP pick, and submitted score per user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "matchId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "honoredRival": { "type": "boolean" },
+        "honorTags": { "type": "array" },
+        "mvpPlayer": { "type": "string", "maxLength": 50 },
+        "homeScore": { "type": "number" },
+        "awayScore": { "type": "number" },
+        "createdAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "matchId", "authorUid", "honoredRival", "honorTags", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Moderation report filed by a user against a match, player, or team.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reporterUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "targetType": { "type": "string", "enum": ["match", "player", "team"] },
+        "targetId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "reason": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["open", "reviewed"] },
+        "createdAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "reporterUid", "targetType", "targetId", "reason", "status", "createdAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Official CompetiGol tournament with double ranking points and thematic cup.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "cupName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "modality": { "type": "string", "enum": ["baby", "f7", "f11"] },
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "venue": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "organizerLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "status": { "type": "string", "enum": ["abierto", "en-curso", "finalizado"] },
+        "totalTeams": { "type": "number" },
+        "enrolledCount": { "type": "number" },
+        "champion": { "type": "string", "maxLength": 60 },
+        "pointsMultiplier": { "type": "number" },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "name", "cupName", "modality", "dateLabel", "venue", "organizerLabel", "status", "totalTeams", "enrolledCount", "pointsMultiplier", "createdAt", "updatedAt"]
+    },
+    "TournamentEnrollment": {
+      "title": "TournamentEnrollment",
+      "description": "Team enrollment record for an official tournament.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "teamName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "enrolledAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["teamId", "teamName", "ownerId", "enrolledAt"]
+    },
+    "Friendship": {
+      "title": "Friendship",
+      "description": "Friend request or accepted friendship between two registered CompetiGol users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "users": { "type": "array" },
+        "requesterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "requesterUsername": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "requesterInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "requesterPosition": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "requesterCity": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "requesterVerified": { "type": "boolean" },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUsername": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "recipientInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "recipientPosition": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "recipientCity": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "recipientVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "users", "requesterUid", "requesterUsername", "requesterInitials", "requesterPosition", "requesterCity", "requesterVerified", "recipientUid", "recipientUsername", "recipientInitials", "recipientPosition", "recipientCity", "recipientVerified", "status", "createdAt", "updatedAt"]
+    },
+    "TeamMessage": {
+      "title": "TeamMessage",
+      "description": "Real-time coordination chat message inside a team subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "authorInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "authorPosition": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "teamId", "authorUid", "authorName", "authorInitials", "text", "createdAt"]
+    },
+    "TeamInvite": {
+      "title": "TeamInvite",
+      "description": "Pending team roster invitation sent by a team captain or admin to a registered CompetiGol player.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "teamName": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "teamAcronym": { "type": "string", "minLength": 2, "maxLength": 4 },
+        "teamModality": { "type": "string", "enum": ["baby", "f7", "f11"] },
+        "teamCity": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "teamColor": { "type": "string", "maxLength": 20 },
+        "inviterUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "inviterUsername": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "recipientUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientUsername": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "recipientInitials": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "recipientPosition": { "type": "string", "enum": ["Arquero", "Defensa", "Mediocampista", "Delantero"] },
+        "recipientVerified": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["pending", "accepted"] },
+        "createdAt": { "type": "object", "format": "date-time" },
+        "updatedAt": { "type": "object", "format": "date-time" }
+      },
+      "required": ["id", "teamId", "teamName", "teamAcronym", "teamModality", "teamCity", "inviterUid", "inviterUsername", "recipientUid", "recipientUsername", "recipientInitials", "recipientPosition", "recipientVerified", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/publicProfiles/{userId}": {
+      "schema": { "$ref": "PublicProfile" },
+      "description": "Public sports profile documents keyed by Auth UID (zero PII)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "PrivateUser" },
+      "description": "Private PII and user preference documents keyed by Auth UID."
+    },
+    "/teams/{teamId}": {
+      "schema": { "$ref": "Team" },
+      "description": "Amateur football clubs and trophy metadata."
+    },
+    "/teams/{teamId}/members/{memberId}": {
+      "schema": { "$ref": "TeamMember" },
+      "description": "Team roster members subcollection."
+    },
+    "/teams/{teamId}/messages/{messageId}": {
+      "schema": { "$ref": "TeamMessage" },
+      "description": "Real-time team coordination chat messages."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "Match" },
+      "description": "Scheduled open and challenge football matches."
+    },
+    "/matches/{matchId}/participants/{participantId}": {
+      "schema": { "$ref": "MatchParticipant" },
+      "description": "Confirmed and pending match participants."
+    },
+    "/matches/{matchId}/messages/{messageId}": {
+      "schema": { "$ref": "MatchMessage" },
+      "description": "In-match coordination chat messages."
+    },
+    "/matches/{matchId}/ratings/{ratingId}": {
+      "schema": { "$ref": "MatchRating" },
+      "description": "Post-match honor votes, rival MVP selections, and official score submissions."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "Report" },
+      "description": "User-submitted moderation reports."
+    },
+    "/tournaments/{tournamentId}": {
+      "schema": { "$ref": "Tournament" },
+      "description": "Official CompetiGol tournaments."
+    },
+    "/tournaments/{tournamentId}/enrollments/{teamId}": {
+      "schema": { "$ref": "TournamentEnrollment" },
+      "description": "Teams enrolled in an official tournament."
+    },
+    "/friendships/{friendshipId}": {
+      "schema": { "$ref": "Friendship" },
+      "description": "Bidirectional friend requests and accepted friendships keyed by sorted UID pair."
+    },
+    "/teamInvites/{inviteId}": {
+      "schema": { "$ref": "TeamInvite" },
+      "description": "Team roster invitations sent by captains to registered players, keyed by teamId__recipientUid."
+    }
+  }
+}

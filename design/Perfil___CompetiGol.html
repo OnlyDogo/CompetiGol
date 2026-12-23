@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfil — CompetiGol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="42bf12b09c4ff513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#186A42',
+        'warning': '#B45309',
+        'light-primary': '#132A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A2B',
+        'light-on-primary-container': '#D6FC52',
+        'light-secondary': '#186A42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6FC52',
+        'light-on-secondary-container': '#131F18',
+        'light-tertiary': '#D6FC52',
+        'light-on-tertiary': '#131F18',
+        'light-tertiary-container': '#EDF3E7',
+        'light-on-tertiary-container': '#131F18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9F5',
+        'light-on-background': '#131E18',
+        'light-surface': '#F8F9F5',
+        'light-surface-dim': '#D0DDD3',
+        'light-surface-bright': '#F8F9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EC',
+        'light-surface-container': '#E9EFE2',
+        'light-surface-container-high': '#E1E8D9',
+        'light-surface-container-highest': '#D8E0CE',
+        'light-on-surface': '#131E18',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#556159',
+        'light-outline': '#727973',
+        'light-outline-variant': '#DDE3D6',
+        'light-inverse-surface': '#132A1E',
+        'light-inverse-on-surface': '#F4FFF5',
+        'light-inverse-primary': '#D6FC52',
+        'dark-primary': '#D6FC52',
+        'dark-on-primary': '#131F18',
+        'dark-primary-container': '#1E3A2B',
+        'dark-on-primary-container': '#D6FC52',
+        'dark-secondary': '#89D7A6',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#00522F',
+        'dark-on-secondary-container': '#C1FFD4',
+        'dark-tertiary': '#CCF148',
+        'dark-on-tertiary': '#171E00',
+        'dark-tertiary-container': '#3D4D00',
+        'dark-on-tertiary-container': '#DCFF64',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0B1610',
+        'dark-on-background': '#E7F4EA',
+        'dark-surface': '#0B1610',
+        'dark-surface-dim': '#0B1610',
+        'dark-surface-bright': '#28332C',
+        'dark-surface-container-lowest': '#07100B',
+        'dark-surface-container-low': '#132119',
+        'dark-surface-container': '#18281F',
+        'dark-surface-container-high': '#223329',
+        'dark-surface-container-highest': '#2C3E33',
+        'dark-on-surface': '#E7F4EA',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#344C3E',
+        'dark-inverse-surface': '#E7F4EA',
+        'dark-inverse-on-surface': '#131E18',
+        'dark-inverse-primary': '#132A1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col pb-24">
+
+    <!-- Top App Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-12 h-12 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+          <span class="font-headline text-headline-md" data-design-text-token="headline-md">DM</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-xs">
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">@Diegol</h1>
+            <span class="material-symbols-outlined text-[20px] text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Perfil verificado">verified</span>
+          </div>
+          <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Talcahuano · Mediocampista</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: button-icon -->
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Configuración de perfil" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Verification Status Card -->
+      <section aria-labelledby="verification-heading">
+        <div class="rounded-md bg-light-secondary-container text-light-on-secondary-container p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[24px] shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="verification-heading" class="font-body text-title-md" data-design-text-token="title-md">Perfil verificado</h2>
+              <p class="font-body text-label-sm" data-design-text-token="label-sm">Cédula y selfie al día para partidos abiertos</p>
+            </div>
+          </div>
+          <button id="toggle-verify-preview" type="button" class="shrink-0 rounded-full bg-light-surface-container-lowest text-light-on-surface px-gutter-md py-gutter-xs font-body text-label-sm border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Ver estado</span>
+          </button>
+        </div>
+
+        <!-- Optional Verification Action Preview (toggled when user taps "Ver estado") -->
+        <div id="verify-panel" hidden class="mt-gutter-md rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Validado el 14 dic 2026</span>
+            <span class="font-mono text-mono-sm text-light-secondary" data-design-text-token="mono-sm">Activo</span>
+          </div>
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-xl py-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-sm">Volver a verificar identidad</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Ranked Tier Card -->
+      <section aria-labelledby="ranked-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="ranked-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Nivel de clasificatoria</h2>
+          <span class="font-mono text-mono-sm tabular-nums text-light-primary" data-design-text-token="mono-sm">Temporada 1</span>
+        </div>
+
+        <!-- COMPONENT: card-hero -->
+        <article data-component-id="card-hero" data-component-type="card" data-component-variant="hero" class="rounded-lg bg-light-primary text-light-on-primary p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <div class="w-11 h-11 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">emoji_events</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">Liga Oro II</h3>
+                <span class="font-body text-body-md text-light-on-primary/80" data-design-text-token="body-md">Posicionamiento completado (3/3)</span>
+              </div>
+            </div>
+            <span class="font-mono text-mono-md tabular-nums text-light-on-primary-container" data-design-text-token="mono-md">1.420 pts</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="w-full h-2 rounded-full bg-light-primary-container overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-light-secondary-container"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span class="font-body text-label-sm text-light-on-primary/80" data-design-text-token="label-sm">Faltan 80 pts para Oro I</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-on-primary-container" data-design-text-token="mono-sm">2 copas</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Stats Grid -->
+      <section aria-labelledby="stats-heading" class="flex flex-col gap-gutter-md">
+        <h2 id="stats-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Estadísticas</h2>
+        <div class="grid grid-cols-3 gap-gutter-md items-stretch">
+          <div class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums text-light-on-surface" data-design-text-token="headline-md">28</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Partidos</span>
+          </div>
+          <div class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums text-light-secondary" data-design-text-token="headline-md">4.9</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reputación</span>
+          </div>
+          <div class="h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-xs">
+            <span class="font-mono text-headline-md tabular-nums text-light-on-surface" data-design-text-token="headline-md">98%</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Asistencia</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Private Personal Data (Only visible to the user) -->
+      <section aria-labelledby="private-data-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <h2 id="private-data-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Datos personales</h2>
+          </div>
+          <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+            Solo para ti
+          </span>
+        </div>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+            El perfil público solo muestra tu apodo e insignia. Tu nombre completo se comparte únicamente con el capitán cuando solicitas entrar a un partido abierto.
+          </p>
+
+          <dl class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-surface-container-low">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Nombre completo</dt>
+              <dd class="sensitive-value font-body text-body-md text-light-on-surface text-right" data-real="Diego Andrés Muñoz" data-masked="D•••• A•••• M••••" data-design-text-token="body-md">Diego Andrés Muñoz</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Cédula (RUT)</dt>
+              <dd class="sensitive-value font-mono text-mono-sm tabular-nums text-light-on-surface text-right" data-real="19.482.310-K" data-masked="••.•••.310-K" data-design-text-token="mono-sm">19.482.310-K</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Comuna</dt>
+              <dd class="font-body text-body-md text-light-on-surface text-right" data-design-text-token="body-md">Providencia</dd>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-md">
+              <dt class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Teléfono</dt>
+              <dd class="sensitive-value font-mono text-mono-sm tabular-nums text-light-on-surface text-right" data-real="+56 9 8412 3390" data-masked="+56 9 •••• 3390" data-design-text-token="mono-sm">+56 9 8412 3390</dd>
+            </div>
+          </dl>
+
+          <footer class="pt-gutter-md border-t border-light-surface-container-low flex items-center justify-between gap-gutter-md">
+            <button id="toggle-privacy" type="button" class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-primary hover:underline">
+              <span class="material-symbols-outlined text-[16px]" id="privacy-icon" aria-hidden="true">visibility_off</span>
+              <span id="privacy-label" data-design-text-token="label-sm">Ocultar datos sensibles</span>
+            </button>
+            <button type="button" class="inline-flex items-center gap-gutter-xs font-body text-label-sm text-light-on-surface-variant hover:text-light-on-surface">
+              <span data-design-text-token="label-sm">Editar</span>
+            </button>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Navegación principal" class="fixed bottom-0 left-0 right-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm">
+      <ul class="grid grid-cols-6 items-center">
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Inicio</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Explorar</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">trophy</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Torneos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">emoji_events</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Ranking</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Equipos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" aria-current="page" class="flex flex-col items-center gap-gutter-xs py-gutter-xs text-light-on-surface">
+            <span class="inline-flex items-center justify-center rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs">
+              <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
+            </span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Perfil</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleVerifyBtn = document.getElementById('toggle-verify-preview');
+      const verifyPanel = document.getElementById('verify-panel');
+      if (toggleVerifyBtn && verifyPanel) {
+        toggleVerifyBtn.addEventListener('click', () => {
+          const isHidden = verifyPanel.hasAttribute('hidden');
+          if (isHidden) {
+            verifyPanel.removeAttribute('hidden');
+          } else {
+            verifyPanel.setAttribute('hidden', '');
+          }
+        });
+      }
+
+      const togglePrivacyBtn = document.getElementById('toggle-privacy');
+      const privacyIcon = document.getElementById('privacy-icon');
+      const privacyLabel = document.getElementById('privacy-label');
+      const sensitiveNodes = document.querySelectorAll('.sensitive-value');
+      let masked = false;
+
+      if (togglePrivacyBtn) {
+        togglePrivacyBtn.addEventListener('click', () => {
+          masked = !masked;
+          sensitiveNodes.forEach((node) => {
+            node.textContent = masked ? node.getAttribute('data-masked') : node.getAttribute('data-real');
+          });
+          if (privacyIcon) privacyIcon.textContent = masked ? 'visibility' : 'visibility_off';
+          if (privacyLabel) privacyLabel.textContent = masked ? 'Mostrar datos sensibles' : 'Ocultar datos sensibles';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

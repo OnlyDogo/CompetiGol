@@ -1,0 +1,499 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calificación Post-Partido — CompetiGol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="42bf12b09c4ff513===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#186A42',
+        'warning': '#B45309',
+        'light-primary': '#132A1E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E3A2B',
+        'light-on-primary-container': '#D6FC52',
+        'light-secondary': '#186A42',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6FC52',
+        'light-on-secondary-container': '#131F18',
+        'light-tertiary': '#D6FC52',
+        'light-on-tertiary': '#131F18',
+        'light-tertiary-container': '#EDF3E7',
+        'light-on-tertiary-container': '#131F18',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD5',
+        'light-on-error-container': '#930009',
+        'light-background': '#F8F9F5',
+        'light-on-background': '#131E18',
+        'light-surface': '#F8F9F5',
+        'light-surface-dim': '#D0DDD3',
+        'light-surface-bright': '#F8F9F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5EC',
+        'light-surface-container': '#E9EFE2',
+        'light-surface-container-high': '#E1E8D9',
+        'light-surface-container-highest': '#D8E0CE',
+        'light-on-surface': '#131E18',
+        'light-surface-variant': '#DEE4DD',
+        'light-on-surface-variant': '#556159',
+        'light-outline': '#727973',
+        'light-outline-variant': '#DDE3D6',
+        'light-inverse-surface': '#132A1E',
+        'light-inverse-on-surface': '#F4FFF5',
+        'light-inverse-primary': '#D6FC52',
+        'dark-primary': '#D6FC52',
+        'dark-on-primary': '#131F18',
+        'dark-primary-container': '#1E3A2B',
+        'dark-on-primary-container': '#D6FC52',
+        'dark-secondary': '#89D7A6',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#00522F',
+        'dark-on-secondary-container': '#C1FFD4',
+        'dark-tertiary': '#CCF148',
+        'dark-on-tertiary': '#171E00',
+        'dark-tertiary-container': '#3D4D00',
+        'dark-on-tertiary-container': '#DCFF64',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690004',
+        'dark-error-container': '#930009',
+        'dark-on-error-container': '#FFDAD5',
+        'dark-background': '#0B1610',
+        'dark-on-background': '#E7F4EA',
+        'dark-surface': '#0B1610',
+        'dark-surface-dim': '#0B1610',
+        'dark-surface-bright': '#28332C',
+        'dark-surface-container-lowest': '#07100B',
+        'dark-surface-container-low': '#132119',
+        'dark-surface-container': '#18281F',
+        'dark-surface-container-high': '#223329',
+        'dark-surface-container-highest': '#2C3E33',
+        'dark-on-surface': '#E7F4EA',
+        'dark-surface-variant': '#424844',
+        'dark-on-surface-variant': '#C2C8C2',
+        'dark-outline': '#8C928D',
+        'dark-outline-variant': '#344C3E',
+        'dark-inverse-surface': '#E7F4EA',
+        'dark-inverse-on-surface': '#131E18',
+        'dark-inverse-primary': '#132A1E',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-[390px] mx-auto bg-light-surface flex flex-col pb-28">
+
+    <!-- Contextual Task Flow Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <a href="#" aria-label="Volver" class="w-10 h-10 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Estadio CAP · Fútbol 7</span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Post-partido</h1>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-status -->
+      <span id="role-badge" data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0">
+        <span class="material-symbols-outlined text-[16px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+        <span id="role-badge-text" data-design-text-token="mono-sm">Capitán</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-section">
+
+      <!-- Match Summary & Role Switcher -->
+      <section aria-label="Resumen del encuentro" class="flex flex-col gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm flex items-center justify-center shrink-0" data-design-text-token="mono-sm">CAP</span>
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Atlético CAP</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">vs</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Club UDEC</span>
+              <span class="w-8 h-8 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-sm flex items-center justify-center shrink-0" data-design-text-token="mono-sm">UDC</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-xs rounded-full bg-light-surface-container-low p-gutter-xs" role="group" aria-label="Vista según rol">
+            <button type="button" data-role="capitan" aria-pressed="true" class="role-switch-btn rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-xs px-gutter-sm font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Vista Capitán</span>
+            </button>
+            <button type="button" data-role="jugador" aria-pressed="false" class="role-switch-btn rounded-full text-light-on-surface-variant py-gutter-xs px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface">
+              <span data-design-text-token="label-sm">Vista Jugador</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 1. Honor / Like al equipo rival -->
+      <section aria-labelledby="honor-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="honor-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Honor al rival</h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Para todos</span>
+        </div>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-title-md text-light-on-surface" data-design-text-token="title-md">Club Deportivo UDEC</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Reconoce su juego limpio y respeto</span>
+            </div>
+            <button id="honor-btn" type="button" aria-pressed="false" class="rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-label-sm inline-flex items-center gap-gutter-xs shrink-0 transition-colors duration-state-change hover:bg-light-secondary-container hover:text-light-on-secondary-container">
+              <span id="honor-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">thumb_up</span>
+              <span id="honor-label" data-design-text-token="label-sm">Dar honor</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button type="button" aria-pressed="false" class="honor-tag rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Juego limpio</span>
+            </button>
+            <button type="button" aria-pressed="false" class="honor-tag rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Puntualidad</span>
+            </button>
+            <button type="button" aria-pressed="false" class="honor-tag rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">Buen ambiente</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2. Jugador Estrella del Equipo Contrario (Solo Capitán) -->
+      <section aria-labelledby="mvp-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="mvp-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Estrella del rival</h2>
+          <span class="rounded-full bg-light-surface-container-low text-light-primary px-gutter-sm py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">Solo Capitán</span>
+        </div>
+
+        <div id="mvp-list" class="flex flex-col gap-gutter-sm">
+          <button type="button" data-player="@MatiasRojas" aria-pressed="true" class="mvp-btn w-full rounded-md bg-light-surface-container-low border border-light-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded-full bg-light-tertiary text-light-on-tertiary font-mono text-mono-sm flex items-center justify-center shrink-0" data-design-text-token="mono-sm">MR</span>
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">@MatiasRojas</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Delantero · #9</span>
+              </div>
+            </div>
+            <span class="mvp-star material-symbols-outlined text-[22px] text-light-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          </button>
+
+          <button type="button" data-player="@CamiloVega" aria-pressed="false" class="mvp-btn w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0" data-design-text-token="mono-sm">CV</span>
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">@CamiloVega</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Mediocampo · #10</span>
+              </div>
+            </div>
+            <span class="mvp-star material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">star</span>
+          </button>
+
+          <button type="button" data-player="@TomasSilva" aria-pressed="false" class="mvp-btn w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-9 h-9 rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0" data-design-text-token="mono-sm">TS</span>
+              <div class="flex flex-col items-start gap-gutter-xs">
+                <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">@TomasSilva</span>
+                <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Arquero · #1</span>
+              </div>
+            </div>
+            <span class="mvp-star material-symbols-outlined text-[22px] text-light-on-surface-variant" aria-hidden="true">star</span>
+          </button>
+        </div>
+
+        <p id="mvp-locked-note" hidden class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+          Solo el capitán de tu equipo puede elegir al jugador estrella del rival.
+        </p>
+      </section>
+
+      <!-- 3. Registro del Resultado del Partido (Solo Capitán) -->
+      <section aria-labelledby="score-heading" class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between gap-gutter-md">
+          <h2 id="score-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Marcador oficial</h2>
+          <span class="rounded-full bg-light-surface-container-low text-light-primary px-gutter-sm py-gutter-xs font-body text-label-sm" data-design-text-token="label-sm">Solo Capitán</span>
+        </div>
+
+        <article class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="grid grid-cols-2 gap-gutter-md">
+            <!-- Local Score -->
+            <div class="rounded-sm bg-light-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">CAP</span>
+              <div class="flex items-center gap-gutter-md">
+                <button type="button" data-team="cap" data-delta="-1" aria-label="Restar gol a Atlético CAP" class="score-step-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="score-cap" class="font-headline text-display-lg-mobile tabular-nums text-light-on-surface" data-design-text-token="display-lg-mobile">3</span>
+                <button type="button" data-team="cap" data-delta="1" aria-label="Sumar gol a Atlético CAP" class="score-step-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Away Score -->
+            <div class="rounded-sm bg-light-surface-container-low p-gutter-md flex flex-col items-center gap-gutter-sm">
+              <span class="font-mono text-mono-sm text-light-on-surface-variant" data-design-text-token="mono-sm">UDC</span>
+              <div class="flex items-center gap-gutter-md">
+                <button type="button" data-team="udc" data-delta="-1" aria-label="Restar gol a Club UDEC" class="score-step-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">remove</span>
+                </button>
+                <span id="score-udc" class="font-headline text-display-lg-mobile tabular-nums text-light-on-surface" data-design-text-token="display-lg-mobile">2</span>
+                <button type="button" data-team="udc" data-delta="1" aria-label="Sumar gol a Club UDEC" class="score-step-btn w-8 h-8 rounded-full bg-light-surface-container-lowest border border-light-outline-variant flex items-center justify-center text-light-on-surface">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verification & Anti-fraud Notice -->
+          <div class="rounded-sm bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px] text-light-primary shrink-0" aria-hidden="true">gavel</span>
+            <p class="font-body text-label-sm text-light-on-surface-variant text-pretty" data-design-text-token="label-sm">
+              Ambos equipos deben registrar el mismo resultado. Si no coinciden, se convoca a un segundo registro; falsificar el marcador conlleva penalización.
+            </p>
+          </div>
+
+          <div id="score-submitted-banner" hidden class="rounded-sm bg-light-secondary-container text-light-on-secondary-container p-gutter-md flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+            <span id="score-submitted-text" class="font-body text-label-sm" data-design-text-token="label-sm">Marcador registrado. Esperando confirmación de UDC.</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- 4. Reportar Jugador o Equipo -->
+      <section aria-label="Reportar conducta" class="flex flex-col gap-gutter-sm">
+        <button id="toggle-report-btn" type="button" aria-expanded="false" aria-controls="report-panel" class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-error py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-light-error-container hover:text-light-on-error-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span>
+          <span data-design-text-token="label-lg">Reportar jugador o equipo</span>
+        </button>
+
+        <div id="report-panel" hidden class="rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Enviar reporte a moderación</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Selecciona el motivo del incidente</span>
+          </div>
+          <div class="flex items-center gap-gutter-xs flex-wrap">
+            <button type="button" class="report-reason rounded-full bg-light-error-container text-light-on-error-container px-gutter-md py-gutter-xs font-body text-label-sm">
+              <span data-design-text-token="label-sm">Resultado falso</span>
+            </button>
+            <button type="button" class="report-reason rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm">
+              <span data-design-text-token="label-sm">Conducta antideportiva</span>
+            </button>
+            <button type="button" class="report-reason rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm">
+              <span data-design-text-token="label-sm">Ausencia</span>
+            </button>
+          </div>
+          <button id="send-report-btn" type="button" class="w-full rounded-full bg-light-error text-light-on-error py-gutter-sm px-gutter-lg font-body text-label-sm">
+            <span data-design-text-token="label-sm">Confirmar reporte</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Footer -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 max-w-[390px] mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant px-page-margin py-gutter-md">
+      <button id="register-score-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full rounded-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-light-primary-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">scoreboard</span>
+        <span id="register-score-label" data-design-text-token="label-lg">Registrar resultado del partido</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      let isCaptain = true;
+      let scores = { cap: 3, udc: 2 };
+
+      const roleBtns = document.querySelectorAll('.role-switch-btn');
+      const roleBadge = document.getElementById('role-badge');
+      const roleBadgeText = document.getElementById('role-badge-text');
+      const mvpBtns = document.querySelectorAll('.mvp-btn');
+      const mvpLockedNote = document.getElementById('mvp-locked-note');
+      const scoreStepBtns = document.querySelectorAll('.score-step-btn');
+      const registerBtn = document.getElementById('register-score-btn');
+      const registerLabel = document.getElementById('register-score-label');
+
+      function syncRoleUI() {
+        mvpBtns.forEach((b) => { b.disabled = !isCaptain; b.style.opacity = isCaptain ? '1' : '0.55'; });
+        scoreStepBtns.forEach((b) => { b.disabled = !isCaptain; b.style.opacity = isCaptain ? '1' : '0.45'; });
+        if (mvpLockedNote) mvpLockedNote.hidden = isCaptain;
+        if (registerBtn && registerLabel) {
+          registerBtn.disabled = !isCaptain;
+          if (isCaptain) {
+            registerBtn.className = 'w-full rounded-full bg-light-primary text-light-on-primary py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:bg-light-primary-container';
+            registerLabel.textContent = 'Registrar resultado del partido';
+          } else {
+            registerBtn.className = 'w-full rounded-full bg-light-surface-container text-light-on-surface-variant py-gutter-md px-gutter-lg font-body text-label-lg flex items-center justify-center gap-gutter-sm cursor-not-allowed';
+            registerLabel.textContent = 'Solo habilitado para el capitán';
+          }
+        }
+        if (roleBadge && roleBadgeText) {
+          roleBadgeText.textContent = isCaptain ? 'Capitán' : 'Jugador';
+          roleBadge.className = isCaptain
+            ? 'inline-flex items-center gap-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0'
+            : 'inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-md py-gutter-xs font-mono text-mono-sm shrink-0';
+        }
+      }
+
+      roleBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          isCaptain = btn.dataset.role === 'capitan';
+          roleBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'role-switch-btn rounded-full bg-light-surface-container-lowest text-light-on-surface py-gutter-xs px-gutter-sm font-body text-label-sm transition-colors duration-state-change'
+              : 'role-switch-btn rounded-full text-light-on-surface-variant py-gutter-xs px-gutter-sm font-body text-label-sm transition-colors duration-state-change hover:text-light-on-surface';
+          });
+          syncRoleUI();
+        });
+      });
+
+      const honorBtn = document.getElementById('honor-btn');
+      const honorLabel = document.getElementById('honor-label');
+      let honored = false;
+      if (honorBtn && honorLabel) {
+        honorBtn.addEventListener('click', () => {
+          honored = !honored;
+          honorBtn.setAttribute('aria-pressed', honored ? 'true' : 'false');
+          honorLabel.textContent = honored ? 'Honor enviado' : 'Dar honor';
+          honorBtn.className = honored
+            ? 'rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-sm font-body text-label-sm inline-flex items-center gap-gutter-xs shrink-0 transition-colors duration-state-change'
+            : 'rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface px-gutter-md py-gutter-sm font-body text-label-sm inline-flex items-center gap-gutter-xs shrink-0 transition-colors duration-state-change hover:bg-light-secondary-container hover:text-light-on-secondary-container';
+        });
+      }
+
+      document.querySelectorAll('.honor-tag').forEach((tag) => {
+        tag.addEventListener('click', () => {
+          const active = tag.getAttribute('aria-pressed') === 'true';
+          tag.setAttribute('aria-pressed', active ? 'false' : 'true');
+          tag.className = !active
+            ? 'honor-tag rounded-full bg-light-secondary-container text-light-on-secondary-container px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change'
+            : 'honor-tag rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface-variant px-gutter-md py-gutter-xs font-body text-label-sm transition-colors duration-state-change';
+        });
+      });
+
+      mvpBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!isCaptain) return;
+          mvpBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'mvp-btn w-full rounded-md bg-light-surface-container-low border border-light-primary p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change'
+              : 'mvp-btn w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low';
+            const star = b.querySelector('.mvp-star');
+            if (star) {
+              star.className = active ? 'mvp-star material-symbols-outlined text-[22px] text-light-primary' : 'mvp-star material-symbols-outlined text-[22px] text-light-on-surface-variant';
+              star.style.fontVariationSettings = active ? "'FILL' 1" : '';
+            }
+          });
+        });
+      });
+
+      scoreStepBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!isCaptain) return;
+          const team = btn.dataset.team;
+          const delta = parseInt(btn.dataset.delta, 10);
+          scores[team] = Math.max(0, scores[team] + delta);
+          const el = document.getElementById('score-' + team);
+          if (el) el.textContent = String(scores[team]);
+        });
+      });
+
+      const submittedBanner = document.getElementById('score-submitted-banner');
+      const submittedText = document.getElementById('score-submitted-text');
+      if (registerBtn && submittedBanner && submittedText) {
+        registerBtn.addEventListener('click', () => {
+          if (!isCaptain) return;
+          submittedText.textContent = 'Marcador CAP ' + scores.cap + ' – ' + scores.udc + ' UDC enviado. Esperando confirmación rival.';
+          submittedBanner.hidden = false;
+        });
+      }
+
+      const toggleReportBtn = document.getElementById('toggle-report-btn');
+      const reportPanel = document.getElementById('report-panel');
+      if (toggleReportBtn && reportPanel) {
+        toggleReportBtn.addEventListener('click', () => {
+          const isOpen = !reportPanel.hidden;
+          reportPanel.hidden = isOpen;
+          toggleReportBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
